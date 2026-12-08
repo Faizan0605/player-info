@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Player Info</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Player Info</h1>
+    
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search player name...">
+            <button type="button" id="searchBtn">Search</button>
+        </div>
+    </header>
+
+    <main>
+        <h2>Add Player</h2>
+
+        <form id="playerForm">
+
+            <label for="name">Player Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter player name" required>
+            <br><br>
+
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" name="dob" required>
+            <br><br>
+
+            <label for="photoURL">Photo URL</label>
+            <input type="url" id="photoURL" name="photoURL" placeholder="Enter photo URL">
+            <br><br>
+
+            <label for="birthplace">Birthplace</label>
+            <input type="text" id="birthplace" name="birthplace" placeholder="Enter birthplace">
+            <br><br>
+
+            <label for="career">Career</label>
+            <textarea id="career" name="career" placeholder="Enter player career details"></textarea>
+            <br><br>
+
+            <label for="numberOfMatches">Number of Matches</label>
+            <input type="number" id="numberOfMatches" name="numberOfMatches" min="0">
+            <br><br>
+
+            <label for="score">Total Score</label>
+            <input type="number" id="score" name="score" min="0">
+            <br><br>
+
+            <label for="fifties">Fifties</label>
+            <input type="number" id="fifties" name="fifties" min="0">
+            <br><br>
+
+            <label for="centuries">Centuries</label>
+            <input type="number" id="centuries" name="centuries" min="0">
+            <br><br>
+
+            <label for="wickets">Wickets</label>
+            <input type="number" id="wickets" name="wickets" min="0">
+            <br><br>
+
+            <label for="average">Batting Average</label>
+            <input type="number" id="average" name="average" step="0.01" min="0">
+            <br><br>
+
+            <button type="submit" id="submitBtn">Add Player</button>
+
+        </form>
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
