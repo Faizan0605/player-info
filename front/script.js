@@ -103,65 +103,47 @@ playerForm.addEventListener('submit', async function (event) {
 const searchInput = document.getElementById('searchInput');
 const searchBtn = document.getElementById('searchBtn');
 
-searchBtn.addEventListener('click', searchPlayer);
+searchBtn.addEventListener('click', () => {
+    searchPlayer(searchInput.value.trim());
+});
 
 // Also search when Enter is pressed
 searchInput.addEventListener('keydown', function (event) {
     if (event.key === 'Enter') {
-        searchPlayer();
+        searchPlayer(searchInput.value.trim());
     }
 });
 
-async function searchPlayer() {
-    const searchName = searchInput.value.trim();
-
-    if (!searchName) {
-        alert('Please enter a player name');
+async function searchPlayer(name) {
+    if (!name) {
+        alert('Please enter player name');
         return;
     }
 
     try {
-        // Get all players from server
-        const response = await fetch(API_URL);
-
-        if (!response.ok) {
-            throw new Error('Failed to fetch players');
-        }
-
-        const payload = await response.json();
-
-        if (!payload.success || !Array.isArray(payload.players)) {
-            throw new Error(payload.error || 'Invalid players response');
-        }
-
-        const players = payload.players;
-
-        // Find matching player names
-        const matches = players.filter(player =>
-            player.name.toLowerCase().includes(searchName.toLowerCase())
+        const response = await fetch(
+            `http://localhost:3000/player/search?name=${encodeURIComponent(name)}`
         );
 
-        if (matches.length === 0) {
-            alert('Player not found');
-            return;
+        if (!response.ok) {
+            throw new Error('Failed to search player');
         }
 
-        if (matches.length > 1) {
-            alert('Multiple players found. Please enter a more specific name.');
-            return;
+        const data = await response.json();
+
+        console.log(data.players);
+
+        const player = data.players[0];
+
+        if (player) {
+            window.location.href = `player.html?id=${encodeURIComponent(player.id)}`;
+        } else {
+            alert('No player found');
         }
 
-        // Navigate to separate player details page
-        const player = matches[0];
-        const id = player.id ?? player._id;
 
-        if (!id) {
-            throw new Error('Player ID not found');
-        }
-
-        window.location.href = `player.html?id=${id}`;
 
     } catch (error) {
-        alert(error.message);
+        console.log(error.message);
     }
 }

@@ -37,39 +37,29 @@ async function getPlayerDetails() {
         const player = payload.player;
 
         playerDetails.innerHTML = `
-            <h2>${escapeHTML(player.name)}</h2>
+        <h2>${player.name}</h2>
 
-            <img
-                src="${escapeHTML(player.photoURL || '')}"
-                alt="${escapeHTML(player.name)}"
-                width="200"
-            >
+        <img
+            src="${player.photoURL || ''}"
+            alt="${player.name}"
+            width="200"
+        >
 
-            <p><strong>Date of Birth:</strong> ${escapeHTML(player.dob)}</p>
-            <p><strong>Birthplace:</strong> ${escapeHTML(player.birthplace)}</p>
-            <p><strong>Career:</strong> ${escapeHTML(player.career)}</p>
-            <p><strong>Matches:</strong> ${escapeHTML(player.numberOfMatches)}</p>
-            <p><strong>Total Score:</strong> ${escapeHTML(player.score)}</p>
-            <p><strong>Fifties:</strong> ${escapeHTML(player.fifties)}</p>
-            <p><strong>Centuries:</strong> ${escapeHTML(player.centuries)}</p>
-            <p><strong>Wickets:</strong> ${escapeHTML(player.wickets)}</p>
-            <p><strong>Average:</strong> ${escapeHTML(player.average)}</p>
-        `;
+        <p><strong>Date of Birth:</strong> ${player.dob}</p>
+        <p><strong>Birthplace:</strong> ${player.birthplace}</p>
+        <p><strong>Career:</strong> ${player.career}</p>
+        <p><strong>Matches:</strong> ${player.numberOfMatches}</p>
+        <p><strong>Total Score:</strong> ${player.score}</p>
+        <p><strong>Fifties:</strong> ${player.fifties}</p>
+        <p><strong>Centuries:</strong> ${player.centuries}</p>
+        <p><strong>Wickets:</strong> ${player.wickets}</p>
+        <p><strong>Average:</strong> ${player.average}</p>
+`;
 
     } catch (error) {
         playerDetails.textContent = error.message;
     }
 }
 
-// Escape server-provided text before inserting it into HTML
-function escapeHTML(value) {
-    return String(value ?? '').replace(/[&<>"']/g, char => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-    })[char]);
-}
 
 getPlayerDetails();
