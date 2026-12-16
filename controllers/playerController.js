@@ -15,7 +15,8 @@ exports.addPlayer = async (req, res) => {
             wickets,
             average
         } = req.body;
-
+        // console.log(req.body);
+        
         const newPlayer = await Player.create({
             name,
             dob,

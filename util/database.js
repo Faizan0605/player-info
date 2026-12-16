@@ -1,8 +1,10 @@
 const { Sequelize } = require('sequelize');
 
-const sequelize = new Sequelize('sql12842244', 'sql12842244', 'UfaJz7tv1W', {
-    host: 'sql12.freesqldatabase.com',
-    dialect: 'mysql'
+
+const sequelize = new Sequelize('testschema', 'root', '123456', {
+    host: 'localhost',
+    dialect: 'mysql',
+    port: 3306
 });
 
 (async () => {

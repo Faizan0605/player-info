@@ -4,11 +4,11 @@ const API_URL = 'http://localhost:3000/player';
 const playerForm = document.getElementById('playerForm');
 const submitBtn = document.getElementById('submitBtn');
 
-// Check whether an ID exists in URL
+
 const params = new URLSearchParams(window.location.search);
 const playerId = params.get('id');
 
-// EDIT MODE
+// EDIT MOde will be on 
 if (playerId) {
     submitBtn.textContent = 'Update Player';
     submitBtn.disabled = true;
@@ -18,11 +18,9 @@ if (playerId) {
 async function getPlayerDetails() {
     try {
         const response = await fetch(`${API_URL}/${playerId}`);
-
         if (!response.ok) {
             throw new Error('Player not found');
         }
-
         const payload = await response.json();
 
         if (!payload.success || !payload.player) {
@@ -71,7 +69,6 @@ playerForm.addEventListener('submit', async function (event) {
 
         const method = playerId ? 'PUT' : 'POST';
 
-        // Send data to server
         const response = await fetch(url, {
             method: method,
             headers: {
@@ -89,7 +86,7 @@ playerForm.addEventListener('submit', async function (event) {
             : 'Player added successfully!');
 
         if (playerId) {
-            window.location.href = `player.html?id=${encodeURIComponent(playerId)}`;
+            window.location.href = `player.html?id=${playerId}`;
             return;
         }
 
